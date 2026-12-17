@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Owen Han Eats — The Sandwich Tour</title>
+<meta name="description" content="Owen Han takes the world's most trusted sandwich audience on tour. Restaurants: partner with Owen Han Eats and put your signature sandwich in front of 3M+ food lovers.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#FFF6E9; --ink:#1D1410; --red:#E63B2E; --mustard:#F2A900;
+    --green:#2E7D4F; --pink:#FFD9C7; --paper:#FFFDF8;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:'Archivo',sans-serif;background:var(--cream);color:var(--ink);line-height:1.55;overflow-x:hidden}
+  h1,h2,h3{font-family:'Archivo Black',sans-serif;line-height:1.02;letter-spacing:-.01em}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+  /* nav */
+  nav{position:sticky;top:0;z-index:50;background:var(--cream);border-bottom:3px solid var(--ink)}
+  .nav-in{display:flex;align-items:center;justify-content:space-between;padding:14px 22px;max-width:1120px;margin:0 auto}
+  .logo{font-family:'Archivo Black',sans-serif;font-size:20px}
+  .logo span{color:var(--red)}
+  .nav-links{display:flex;gap:22px;font-weight:600;font-size:15px}
+  .nav-links a{color:var(--ink);text-decoration:none}
+  .nav-links a:hover{color:var(--red)}
+  .btn{display:inline-block;background:var(--red);color:#fff;font-weight:700;padding:13px 24px;border:3px solid var(--ink);border-radius:999px;text-decoration:none;box-shadow:4px 4px 0 var(--ink);transition:transform .12s,box-shadow .12s}
+  .btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
+  .btn.ghost{background:var(--paper);color:var(--ink)}
+  .btn.small{padding:9px 18px;font-size:14px}
+  /* hero */
+  .hero{padding:72px 0 60px;position:relative}
+  .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:44px;align-items:center}
+  .kicker{display:inline-block;background:var(--mustard);border:3px solid var(--ink);border-radius:999px;padding:6px 16px;font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase;box-shadow:3px 3px 0 var(--ink);margin-bottom:22px}
+  .hero h1{font-size:clamp(44px,7vw,84px);text-transform:uppercase}
+  .hero h1 .red{color:var(--red)}
+  .hero h1 .outline{color:transparent;-webkit-text-stroke:2.5px var(--ink)}
+  .hero p.lede{font-size:19px;margin:22px 0 30px;max-width:520px}
+  .hero-ctas{display:flex;gap:14px;flex-wrap:wrap}
+  /* sandwich stack visual */
+  .stack{position:relative;height:380px}
+  .layer{position:absolute;left:50%;width:300px;border:3px solid var(--ink);border-radius:22px;box-shadow:6px 6px 0 var(--ink)}
+  .layer.bun-top{top:18px;height:64px;background:var(--mustard);transform:translateX(-50%) rotate(-3deg);border-radius:60px 60px 18px 18px}
+  .layer.lettuce{top:96px;height:34px;background:var(--green);transform:translateX(-52%) rotate(2deg)}
+  .layer.tomato{top:142px;height:40px;background:var(--red);transform:translateX(-48%) rotate(-2deg)}
+  .layer.cheese{top:192px;height:26px;background:#FFC93C;transform:translateX(-51%) rotate(3deg)}
+  .layer.meat{top:228px;height:46px;background:#8A4B2A;transform:translateX(-49%) rotate(-1deg)}
+  .layer.bun-bot{top:284px;height:56px;background:var(--mustard);transform:translateX(-50%) rotate(1deg);border-radius:14px 14px 46px 46px}
+  .badge{position:absolute;background:var(--paper);border:3px solid var(--ink);border-radius:14px;padding:10px 14px;font-family:'Space Grotesk',sans-serif;font-weight:700;box-shadow:4px 4px 0 var(--ink);font-size:15px}
+  .badge.b1{top:6px;right:2%}
+  .badge.b2{bottom:26px;left:0}
+  .badge small{display:block;font-weight:500;font-size:12px;color:#5b4a3f}
+  /* stats */
+  .stats{background:var(--ink);color:var(--cream);padding:34px 0}
+  .stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;text-align:center}
+  .stat b{font-family:'Archivo Black',sans-serif;font-size:34px;display:block;color:var(--mustard)}
+  .stat span{font-size:14px;opacity:.85}
+  /* sections */
+  section{padding:74px 0}
+  .sec-head{max-width:640px;margin-bottom:40px}
+  .sec-head h2{font-size:clamp(30px,4.4vw,46px);text-transform:uppercase}
+  .sec-head h2 .red{color:var(--red)}
+  .sec-head p{margin-top:14px;font-size:17px}
+  /* about */
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+  .card{background:var(--paper);border:3px solid var(--ink);border-radius:20px;padding:28px;box-shadow:6px 6px 0 var(--ink)}
+  .card h3{font-size:21px;margin-bottom:12px;text-transform:uppercase}
+  .card p{font-size:16px}
+  .card.red{background:var(--red);color:#fff}
+  .card.mustard{background:var(--mustard)}
+  .proof-list{list-style:none;margin-top:6px}
+  .proof-list li{padding:10px 0;border-bottom:2px dashed rgba(29,20,16,.25);font-weight:600}
+  .proof-list li:last-child{border-bottom:none}
+  /* packages */
+  .packs{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+  .pack{background:var(--paper);border:3px solid var(--ink);border-radius:22px;padding:30px;box-shadow:7px 7px 0 var(--ink);position:relative}
+  .pack.featured{background:var(--ink);color:var(--cream)}
+  .pack .tag{position:absolute;top:-14px;right:20px;background:var(--red);color:#fff;font-weight:700;font-size:12px;letter-spacing:.05em;padding:5px 12px;border:3px solid var(--ink);border-radius:999px;text-transform:uppercase}
+  .pack h3{font-size:22px;text-transform:uppercase}
+  .pack .price{font-family:'Archivo Black',sans-serif;font-size:36px;margin:14px 0 4px}
+  .pack .price small{font-size:14px;font-family:'Archivo',sans-serif;font-weight:600;opacity:.7}
+  .pack ul{list-style:none;margin-top:16px}
+  .pack li{padding:7px 0 7px 26px;position:relative;font-size:15px}
+  .pack li::before{content:"";position:absolute;left:0;top:13px;width:12px;height:12px;background:var(--mustard);border:2.5px solid var(--ink);border-radius:3px;transform:rotate(45deg)}
+  .pack.featured li::before{background:var(--red);border-color:var(--cream)}
+  .tour-note{margin-top:26px;background:var(--pink);border:3px solid var(--ink);border-radius:18px;padding:20px 24px;font-weight:600;box-shadow:5px 5px 0 var(--ink)}
+  /* how it works */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .step{background:var(--paper);border:3px solid var(--ink);border-radius:20px;padding:26px;box-shadow:6px 6px 0 var(--ink)}
+  .step .num{font-family:'Archivo Black',sans-serif;font-size:40px;color:var(--red)}
+  .step h3{font-size:18px;text-transform:uppercase;margin:10px 0 8px}
+  /* cta */
+  .cta{background:var(--red);color:#fff;border-top:3px solid var(--ink);border-bottom:3px solid var(--ink)}
+  .cta h2{font-size:clamp(32px,5vw,54px);text-transform:uppercase}
+  .cta p{font-size:18px;margin:18px 0 28px;max-width:600px}
+  .cta .btn{background:var(--cream);color:var(--ink)}
+  footer{padding:36px 0;font-size:14px}
+  .foot-in{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+  footer a{color:var(--ink);font-weight:600}
+  @media(max-width:820px){
+    .hero-grid,.about-grid,.packs,.steps{grid-template-columns:1fr}
+    .stats-grid{grid-template-columns:repeat(2,1fr)}
+    .stack{height:340px;margin-top:10px}
+    .nav-links{display:none}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-in">
+    <div class="logo">OWEN HAN <span>EATS</span></div>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#programme">The Programme</a>
+      <a href="#how">How It Works</a>
+      <a href="#partner">Partner</a>
+    </div>
+    <a class="btn small" href="#partner">Partner With Owen</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="kicker">The Sandwich Tour</div>
+      <h1>The world's<br>most trusted<br><span class="red">sandwich</span><br><span class="outline">voice</span></h1>
+      <p class="lede">Owen Han built an audience of millions one sandwich at a time. Now that audience is going on tour, city by city, and your restaurant can be on the route.</p>
+      <div class="hero-ctas">
+        <a class="btn" href="#partner">Put Your Restaurant On Tour</a>
+        <a class="btn ghost" href="#programme">See The Programme</a>
+      </div>
+    </div>
+    <div class="stack" aria-hidden="true">
+      <div class="layer bun-top"></div>
+      <div class="layer lettuce"></div>
+      <div class="layer tomato"></div>
+      <div class="layer cheese"></div>
+      <div class="layer meat"></div>
+      <div class="layer bun-bot"></div>
+      <div class="badge b1">3M+ followers<small>and counting</small></div>
+      <div class="badge b2">Culinary Creator of the Year<small>Shorty Impact Awards 2026</small></div>
+    </div>
+  </div>
+</header>
+
+<div class="stats">
+  <div class="wrap stats-grid">
+    <div class="stat"><b>3M+</b><span>Instagram followers</span></div>
+    <div class="stat"><b>#1</b><span>sandwich audience online</span></div>
+    <div class="stat"><b>2 wks</b><span>per tour city</span></div>
+    <div class="stat"><b>6–8</b><span>restaurant stops per city</span></div>
+  </div>
+</div>
+
+<section id="about">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Why restaurants <span class="red">trust Owen</span></h2>
+      <p>Owen's audience does not just watch. They travel, they queue, and they order what he orders. National brands already build menus around him. The tour opens that same door to independent restaurants and regional groups.</p>
+    </div>
+    <div class="about-grid">
+      <div class="card">
+        <h3>Proven at brand level</h3>
+        <ul class="proof-list">
+          <li>Schlotzsky's national menu collaboration, 2026</li>
+          <li>All'Antico Vinaio limited sandwich, 2026</li>
+          <li>Culinary Creator of the Year, Shorty Impact Awards</li>
+          <li>3M+ followers who came for one thing: the sandwich</li>
+        </ul>
+      </div>
+      <div class="card red">
+        <h3>Built for restaurants</h3>
+        <p>Every feature is filmed on location, built around your signature sandwich and the people behind it. Owen keeps an absolute veto over every venue, every feature is disclosed as paid, and paid stops stay separate from his personal picks. Your restaurant gets the trust, the content, and the line out the door.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="programme" style="background:var(--paper);border-top:3px solid var(--ink);border-bottom:3px solid var(--ink)">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>The restaurant <span class="red">programme</span></h2>
+      <p>Four ways to put your restaurant in front of Owen's audience, plus a capped tour slot for independents in each tour city. Every package includes concept, filming, editing, and posting on Owen's channels.</p>
+    </div>
+    <div class="packs">
+      <div class="pack">
+        <h3>Signature Feature</h3>
+        <div class="price">$12,500 <small>test pricing</small></div>
+        <ul>
+          <li>One original vertical video at your restaurant</li>
+          <li>Owen builds and tastes your signature sandwich</li>
+          <li>Posted to Owen's primary channel</li>
+          <li>Story support on filming day</li>
+        </ul>
+      </div>
+      <div class="pack featured">
+        <div class="tag">Most Booked</div>
+        <h3>Tour Stop</h3>
+        <div class="price">$18,500 <small>test pricing</small></div>
+        <ul>
+          <li>Everything in Signature Feature</li>
+          <li>Cross-posted across Owen's channels</li>
+          <li>Photo set for your own marketing</li>
+          <li>Priority placement in the tour city route</li>
+        </ul>
+      </div>
+      <div class="pack">
+        <h3>City Headliner</h3>
+        <div class="price">$27,500 <small>test pricing</small></div>
+        <ul>
+          <li>Two original videos across the tour window</li>
+          <li>Headline stop in your city's tour content</li>
+          <li>Extended photo and Story coverage</li>
+          <li>Ad-ready cut for your own campaigns</li>
+        </ul>
+      </div>
+      <div class="pack">
+        <h3>Menu Collaboration</h3>
+        <div class="price">$45,000 <small>test pricing</small></div>
+        <ul>
+          <li>Owen co-creates a limited menu item with your team</li>
+          <li>Launch content across the full tour</li>
+          <li>Multi-location and regional group friendly</li>
+          <li>Usage rights for your own advertising</li>
+        </ul>
+      </div>
+    </div>
+    <div class="tour-note">Independent and proud of it? Each tour city carries a capped number of Tour Slots at $7,500 for independent restaurants. When the city route fills, the slots close.</div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>How the <span class="red">tour</span> works</h2>
+      <p>We sell the route before Owen travels. Your stop is booked, briefed, and scheduled weeks ahead, so filming day is simple: Owen walks in, builds the sandwich, and tells your story.</p>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="num">01</div>
+        <h3>Pick your package</h3>
+        <p>Choose the tier that fits your restaurant and your city. We confirm your stop on the route and lock your filming window.</p>
+      </div>
+      <div class="step">
+        <div class="num">02</div>
+        <h3>We plan the shoot</h3>
+        <p>Our producer team builds the shot list around your signature sandwich, your kitchen, and your story. You approve the plan before we arrive.</p>
+      </div>
+      <div class="step">
+        <div class="num">03</div>
+        <h3>Owen films, you serve</h3>
+        <p>Owen films on location during the two-week city window. Your feature posts to his channels, and your restaurant gets content built to bring people in.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta" id="partner">
+  <div class="wrap">
+    <h2>Get your restaurant<br>on the route</h2>
+    <p>Tour cities are booked in order, and each route carries a limited number of stops. Tell us about your restaurant and your city, and our partnerships team will come back with the route options.</p>
+    <a class="btn" href="mailto:partnerships@owenhaneats.com?subject=Owen%20Han%20Eats%20partnership%20enquiry">Start A Partnership Enquiry</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot-in">
+    <div><strong>OWEN HAN EATS</strong> · The Sandwich Tour</div>
+    <div>Partnerships run by The Consulate · <a href="mailto:partnerships@owenhaneats.com">partnerships@owenhaneats.com</a></div>
+    <div>© 2026 Owen Han Eats</div>
+  </div>
+</footer>
+
+</body>
+</html>
